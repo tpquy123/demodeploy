@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://badminton-backend-u5zg.onrender.com/api/$1" },
+    { "source": "/uploads/(.*)", "destination": "https://badminton-backend-u5zg.onrender.com/uploads/$1" }
+  ]
+}
