@@ -3,6 +3,11 @@ const nodemailer = require("nodemailer");
 const createTransporter = () => {
   return nodemailer.createTransport({
     service: "gmail",
+    // Gmail có thể "im lặng" bỏ rơi kết nối từ IP datacenter (Render/AWS) —
+    // đặt timeout để thất bại nhanh với lỗi rõ thay vì treo request
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
       user: process.env.GMAIL_USER,
       pass: process.env.GMAIL_APP_PASSWORD,
